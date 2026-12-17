@@ -89,14 +89,19 @@ body {
 body::before {
   content: '';
   position: fixed;
-  inset: 0;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 0;
   pointer-events: none;
   background-image: url('assets/profile-bg.jpg');
   background-size: cover;
-  background-position: center 18%;
+  background-position: center top;
   background-repeat: no-repeat;
-  opacity: 0.14;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%);
+  opacity: 0.16;
   transition: opacity var(--transition), filter var(--transition);
 }
 
@@ -436,8 +441,8 @@ textarea {
    ========================================================================== */
 .hero {
   position: relative;
-  padding-top: 4.5rem;
-  padding-bottom: 5.5rem;
+  padding-top: 2.75rem;
+  padding-bottom: 4.75rem;
   background-image:
     radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.08), transparent 44%),
     radial-gradient(circle at 12% 80%, rgba(27, 54, 93, 0.06), transparent 42%);
@@ -453,7 +458,11 @@ textarea {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
   gap: 3rem;
-  align-items: center;
+  align-items: start;
+}
+
+.hero-content {
+  padding-top: 4rem;
 }
 
 .hero-eyebrow {
@@ -479,9 +488,14 @@ textarea {
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
   font-weight: 700;
   margin-bottom: 0.45rem;
+}
+
+.hero-title .text-navy {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .text-navy {
@@ -1402,6 +1416,7 @@ textarea {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 920px) {
+
   .hero-grid,
   .contact-grid,
   .edu-grid {
@@ -1409,8 +1424,12 @@ textarea {
   }
 
   .hero {
-    padding-top: 3.25rem;
-    padding-bottom: 4rem;
+    padding-top: 2rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-content {
+    padding-top: 0;
   }
 
   .skills-grid {
@@ -1433,8 +1452,12 @@ textarea {
 
 @media (max-width: 768px) {
   body::before {
-    background-size: 94vw auto;
+    top: var(--header-height);
+    background-image: url('assets/profile-bg-mobile.jpg');
+    background-size: cover;
     background-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 100%);
   }
 
   .section {
@@ -1507,6 +1530,11 @@ textarea {
 }
 
 @media (max-width: 520px) {
+  .hero-title {
+    font-size: clamp(1.65rem, 6.8vw, 2.2rem);
+    line-height: 1.22;
+  }
+
   .profile-banner {
     height: 132px;
   }
