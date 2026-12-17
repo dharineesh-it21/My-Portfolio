@@ -1,4 +1,4 @@
-# Dharineesh Y — Developer Portfolio
+# Dharineesh Y — Portfolio
 
 Personal responsive developer portfolio website built with **HTML5**, **CSS3**, and **JavaScript**.
 
